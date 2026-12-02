@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap');
+
+:root {
+  --fundo: #edf1f5;
+  --papel: #ffffff;
+  --tinta: #101b33;
+  --texto: #3f4a63;
+  --verde: #1e7b4f;
+  --amarelo: #f5c518;
+  --borda: #d5dce6;
+  --fonte-titulo: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --fonte-texto: 'Figtree', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--tinta);
+  line-height: 1.15;
+  margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
+}
+
+/* ---------- topo ---------- */
+.topo {
+  background: var(--tinta);
+  color: #d7deec;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.menu,
+.apresentacao {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.menu a {
+  color: #d7deec;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  color: var(--amarelo);
+}
+
+.apresentacao {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.boas-vindas {
+  margin: 0 0 0.5rem;
+  color: var(--amarelo);
+  font-weight: 600;
+}
+
+.topo h1 {
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+}
+
+.cargo {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: 500;
+}
+
+.descricao {
+  margin: 0 0 1.75rem;
+  max-width: 52ch;
+}
+
+.botao {
+  display: inline-block;
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+}
+
+.botao:hover {
+  background: #ffd84a;
+}
+
+/* foto com cantos de enquadramento, como no visor de uma câmera */
+.moldura {
+  position: relative;
+  padding: 14px;
+}
+
+.moldura img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.moldura::before,
+.moldura::after {
+  content: '';
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 4px solid var(--amarelo);
+}
+
+.moldura::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.moldura::after {
+  right: 0;
+  bottom: 0;
+  border-left: none;
+  border-top: none;
+}
+
+/* ---------- seções ---------- */
+.secao {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 0;
+}
+
+.secao h2 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- habilidades ---------- */
+.abas {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.aba {
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+}
+
+.aba.ativa {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.lista-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.skill {
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--verde);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.skill-nome {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.skill-status {
+  font-size: 0.9rem;
+}
+
+/* ---------- sobre ---------- */
+.sobre-grade {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.sobre-texto p {
+  margin: 0 0 1rem;
+  max-width: 60ch;
+}
+
+.formacao {
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-top: 5px solid var(--amarelo);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.formacao h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.formacao p {
+  margin: 0 0 0.5rem;
+}
+
+.formacao-instituicao {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.formacao-curso {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.subtitulo {
+  font-size: 1.4rem;
+  margin: 2rem 0 0.6rem;
+}
+
+.objetivos {
+  max-width: 70ch;
+  margin: 0;
+}
+
+/* ---------- projetos ---------- */
+.projetos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.projeto {
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-top: 5px solid var(--amarelo);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.projeto.experiencia {
+  border-top-color: var(--verde);
+}
+
+.projeto-tipo {
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.projeto h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.projeto p {
+  margin: 0 0 0.75rem;
+}
+
+.projeto-detalhes {
+  border-top: 1px dashed var(--borda);
+  padding-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.projeto-detalhes ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.projeto-detalhes a {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.botao-detalhes {
+  font: inherit;
+  font-weight: 600;
+  background: var(--tinta);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.botao-detalhes:hover {
+  background: #1d2d52;
+}
+
+/* ---------- contato ---------- */
+.contatos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.contatos a {
+  display: inline-block;
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  padding: 0.55rem 1.2rem;
+}
+
+.contatos a:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+
+/* ---------- rodapé ---------- */
+.rodape {
+  margin-top: 5rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--tinta);
+  color: #d7deec;
+}
+
+.rodape p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 760px) {
+  .apresentacao,
+  .sobre-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .moldura {
+    max-width: 320px;
+  }
+
+  .topo {
+    padding-bottom: 3rem;
+  }
+}
